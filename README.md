@@ -57,7 +57,7 @@ The implementation is validated at the analysis-engine level with `wazuh-logtest
     └── exercise-3/
 ```
 
-The `custom/` directory is reserved for the project-authored decoder and rule files. The `evidence/` directory is reserved for original terminal captures and test transcripts from this lab. Screenshots are evidence of observed results; they are not substituted with recreated or illustrative images.
+The `custom/` directory is reserved for the project-authored decoder and rule files. The `docs/screenshots/` directory follows the instructor's requested evidence location and naming convention. Screenshots are evidence of observed results; they are not substituted with recreated or illustrative images.
 
 ## Lab environment
 
