@@ -130,6 +130,23 @@ The trusted-source authentication sample was replayed through `wazuh-logtest`. P
 
 *Figure 5. End-to-end Gatekeeper decoding and rule evaluation for a successful authentication from trusted jump host 10.20.30.40.*
 
+## Detection validation — successful authentication from an untrusted source
+
+The second successful-authentication sample was evaluated after the trusted-source test in the same `wazuh-logtest` session. Phase 1 identified the `gatekeeper` program. Phase 2 extracted all six authentication fields, including source address `198.51.100.7`. Phase 3 matched custom rule `100202` at level `8`, classifying the successful login as originating outside the trusted jump host.
+
+| Validation element | Observed result |
+|---|---|
+| Authentication result | `Accepted` |
+| Source IP | `198.51.100.7` |
+| Source port | `40112` |
+| Matched rule | `100202` |
+| Alert level | `8` |
+| Rule description | Gatekeeper: successful login from an untrusted source. |
+
+![Wazuh logtest output showing Gatekeeper successful login from 198.51.100.7 matching rule 100202 at level 8](../images/exercise-1/ex1-rule-100202.png)
+
+*Figure 6. Gatekeeper detection of a successful authentication from a source address other than the trusted jump host.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
