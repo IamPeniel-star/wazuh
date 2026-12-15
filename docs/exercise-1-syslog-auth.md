@@ -99,6 +99,20 @@ Phase 3 matched the currently available default rule `1002` at level 2. This is 
 
 *Figure 3. Phase 1 and Phase 2 confirm extraction of the failed authentication event. Phase 3 shows the default rule match before the custom Gatekeeper rules are installed.*
 
+## Detection-rule configuration validation
+
+The Gatekeeper custom rules file passed Wazuh analysis configuration validation using:
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+```
+
+The command returned the analysis engine's informational rule-tree memory threshold message and exited to the shell prompt without XML or rule-loading errors. This confirms that Wazuh accepted the current analysis configuration, including the Gatekeeper rules file. It does not yet demonstrate that the five custom rules produce their intended matches; those outcomes are validated separately with `wazuh-logtest`.
+
+![Wazuh analysis configuration validation completed without errors](../images/exercise-1/ex1-rules-config-validation.png)
+
+*Figure 4. Wazuh analysis configuration test completing without XML or rule-loading errors.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
