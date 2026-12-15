@@ -113,6 +113,23 @@ The command returned the analysis engine's informational rule-tree memory thresh
 
 *Figure 4. Wazuh analysis configuration test completing without XML or rule-loading errors.*
 
+## Detection validation — successful authentication from the trusted jump host
+
+The trusted-source authentication sample was replayed through `wazuh-logtest`. Phase 1 identified the syslog host and `gatekeeper` program. Phase 2 extracted all six expected authentication fields. Phase 3 matched custom rule `100201` at level `3`, identifying a successful login from the configured trusted jump host, `10.20.30.40`.
+
+| Validation element | Observed result |
+|---|---|
+| Decoder | `gatekeeper` |
+| Authentication result | `Accepted` |
+| Source IP | `10.20.30.40` |
+| Matched rule | `100201` |
+| Alert level | `3` |
+| Rule description | Gatekeeper: Successful login from trusted jump host. |
+
+![Wazuh logtest output showing Gatekeeper trusted-source login matching rule 100201 at level 3](../images/exercise-1/ex1-rule-100201.png)
+
+*Figure 5. End-to-end Gatekeeper decoding and rule evaluation for a successful authentication from trusted jump host 10.20.30.40.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
