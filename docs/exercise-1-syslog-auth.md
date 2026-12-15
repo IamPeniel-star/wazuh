@@ -63,6 +63,23 @@ The first supplied authentication record was processed with `wazuh-logtest` afte
 
 *Figure 1. Wazuh 4.14.11 logtest output confirming pre-decoding of the Gatekeeper syslog event and extraction of all six application fields.*
 
+## Decoder validation — successful authentication from an untrusted source
+
+A second supplied authentication record was processed in the same `wazuh-logtest` session. Phase 1 again identified the `bastion01` host and `gatekeeper` program. Phase 2 extracted all six application fields, including the changed source address and source port.
+
+| Field | Observed value |
+|---|---|
+| `login_result` | `Accepted` |
+| `auth_type` | `password` |
+| `dstuser` | `jane` |
+| `srcip` | `198.51.100.7` |
+| `srcport` | `40112` |
+| `auth_method` | `password` |
+
+![Wazuh logtest output showing Gatekeeper decoding of a successful login from 198.51.100.7](../images/exercise-1/ex1-decoder-untrusted-source.png)
+
+*Figure 2. Phase 1 and Phase 2 output for the second Gatekeeper sample. The child decoder correctly extracts the changed source IP and port while retaining the expected field structure.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
