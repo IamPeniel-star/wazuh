@@ -1,97 +1,81 @@
 # Wazuh Log Analysis & Detection Engineering
 
-A practical detection-engineering project using Wazuh to transform application and infrastructure log records into structured events and actionable security detections.
+A practical detection-engineering project that uses Wazuh to parse application logs, extract structured event data and apply custom rules to identify security-relevant activity.
 
-The lab is built around three deliberately different log formats: syslog authentication events, headerless reverse-proxy access records, and JSON audit events transported through syslog. Custom decoders extract the fields needed for analysis; custom XML rules classify security-relevant activity and correlate repeated events.
+The project implements three log-analysis scenarios supplied for the training lab:
 
-## Project focus
-
-| Detection domain | Source format | Engineering focus |
+| Scenario | Log source | Detection focus |
 |---|---|---|
-| Authentication monitoring | Syslog from `gatekeeper` | Program-name decoding, PCRE2 field extraction, trusted-source classification and repeated-failure correlation |
-| Web access monitoring | Headerless key/value records from `edgeproxy` | Prematch decoding, user-agent and path inspection, HTTP response classification and repeated-404 correlation |
-| Audit-event monitoring | JSON from `vaultsync`, wrapped in syslog | Parent/child decoding, JSON plugin extraction, nested fields and multi-condition rules |
+| Authentication | Syslog — `gatekeeper` | Trusted and untrusted successful logins, failed authentication and repeated failures |
+| Web access | Headerless key/value records — `edgeproxy` | Scanner user agents, sensitive paths, HTTP 404 responses and repeated 404 activity |
+| Audit events | JSON carried in syslog — `vaultsync` | Successful and denied secret access, and sensitive audit or policy changes |
 
-The lab uses fictional services, users, hosts and documentation-reserved IP addresses supplied with the training material. It is intended for controlled testing, not production monitoring.
+All services, users, hosts and example IP addresses are fictional or documentation-reserved training data. The lab is for controlled learning and validation.
 
-## Detection pipeline
+## Analysis workflow
 
 ```text
 Raw log record
      |
      v
-Pre-decoding
-(timestamp, hostname, program name where present)
+Wazuh pre-decoding
      |
      v
-Custom decoding
-(application fields, source addresses, request metadata, JSON attributes)
+Custom decoder
      |
      v
-Rule evaluation
-(event classification, conditions, severity, frequency correlation)
+Decoded event fields
      |
      v
-wazuh-logtest output
-(Phase 1 / Phase 2 / Phase 3 evidence)
+Custom detection rules
+     |
+     v
+wazuh-logtest: Phase 1, Phase 2 and Phase 3
 ```
 
-The implementation is validated at the analysis-engine level with `wazuh-logtest`. Configuration changes are checked with `wazuh-analysisd -t` before they are applied to the manager.
+Decoder development focuses on accurate field extraction. Rule development uses those fields to classify events and, where required, correlate repeated activity over a defined time window. Positive and negative cases are tested to assess both detection and unintended alerting.
 
-## Repository organization
+## Project structure
 
 ```text
 .
 ├── README.md
-├── docs/
-│   ├── lab-environment.md
-│   ├── detection-methodology.md
-│   └── references.md
 ├── custom/
 │   ├── decoders/
 │   └── rules/
-└── evidence/
-    ├── environment/
-    ├── exercise-1/
-    ├── exercise-2/
-    └── exercise-3/
+└── docs/
+    ├── lab-environment.md
+    ├── detection-methodology.md
+    ├── exercise-1-syslog-auth.md
+    └── screenshots/
+        ├── environment/
+        ├── exercise-1/
+        ├── exercise-2/
+        └── exercise-3/
 ```
 
-The `custom/` directory is reserved for the project-authored decoder and rule files. The `docs/screenshots/` directory follows the instructor's requested evidence location and naming convention. Screenshots are evidence of observed results; they are not substituted with recreated or illustrative images.
+The `custom/decoders/` and `custom/rules/` directories contain project-authored Wazuh XML configuration. Technical reports and original practical screenshots are maintained under `docs/`. Screenshots are embedded inline in the relevant report sections and are used only when they show genuine output from the lab.
 
-## Lab environment
+## Lab platform
 
-The current lab uses Wazuh Manager 4.14.11-1 on an Ubuntu 26.04.1 LTS VirtualBox guest (x86_64). The guest has two virtual CPUs and approximately 3.7 GiB of memory visible to the operating system. The Manager is installed without the Wazuh Indexer or Dashboard; the analysis engine and `wazuh-logtest` are the components used for this assignment.
+The current environment uses Wazuh Manager 4.14.11-1 on an Ubuntu 26.04.1 LTS VirtualBox guest (x86_64), with two virtual CPUs and approximately 3.7 GiB of guest-visible memory. The Manager is installed without the Wazuh Indexer or Dashboard; validation is performed with the Wazuh analysis engine and `wazuh-logtest`.
 
-Ubuntu 26.04 is outside the operating-system versions listed in the Wazuh server's supported installation matrix at the time this environment was prepared. This is therefore a learning-lab compatibility exception, not a supported production deployment. The systemd startup allowance was extended to 180 seconds after the initial service start exceeded the default timeout. The Manager subsequently reported `active (running)`.
+Ubuntu 26.04 is not listed in the Wazuh server installation support matrix used when this lab was prepared. This environment is therefore documented as a learning-lab compatibility configuration, not a vendor-supported production deployment. The Manager's systemd startup allowance was increased to 180 seconds after its initial startup exceeded the default timeout. The service subsequently reported `active (running)`.
 
-Further environment details and the exact verification basis are recorded in [Lab Environment](docs/lab-environment.md).
+See [Lab Environment](docs/lab-environment.md) for installation and configuration details.
 
-## Engineering principles
+## Validation and scope
 
-- Build and test each decoder against the supplied raw sample records.
-- Verify extracted field names and values in Phase 2 before relying on them in rules.
-- Test both positive and negative cases so that benign events do not produce unintended alerts.
-- Keep frequency-based tests in one `wazuh-logtest` session so event history is preserved.
-- Validate XML and rule configuration before restarting the manager.
-- Record observed behavior, including deviations from expected behavior; do not silently describe an unverified rule as successful.
-- Keep reference solutions separate from the initial implementation and consult them only after an independent attempt.
-- Use only the synthetic lab records and reserved IP ranges supplied for the exercises.
+The project validates decoder output and rule matching through `wazuh-logtest`. Configuration syntax is checked with `wazuh-analysisd -t` before manager configuration is applied.
 
-## Training specification
+A successful logtest demonstrates that a supplied record is parsed and matched by the tested rule set. It does not, by itself, demonstrate live log collection, endpoint-agent enrollment, dashboard visualization, external alert delivery or production readiness.
 
-The exercise definitions and expected rule IDs are maintained by the instructor in [Los-merengue/logs-and-detection](https://github.com/Los-merengue/logs-and-detection). The three exercise directories define the log formats, decoder fields, rule conditions, sample records and expected outcomes.
+Exercise reports record the actual observed fields, rule IDs, levels and test outcomes. Expected behavior is not described as achieved until supported by captured lab output.
 
-The project follows the instructor's requirement to submit decoder XML, rule XML and `wazuh-logtest` evidence for each mandatory exercise. The instructor's optional deployment and replay scripts are treated as supplementary tooling, not substitutes for interactive validation.
+## Technical documentation
 
-## Scope and interpretation
+- [Lab environment](docs/lab-environment.md)
+- [Detection methodology](docs/detection-methodology.md)
+- [Exercise 1 — Syslog authentication](docs/exercise-1-syslog-auth.md)
 
-This project demonstrates custom log parsing and rule evaluation inside the Wazuh analysis engine. A successful `wazuh-logtest` result demonstrates that a supplied record is decoded and matched by the configured rule set. By itself, it does not demonstrate live log collection from an application, endpoint-agent enrollment, dashboard visualization, external alert delivery or production readiness.
-
-Security-framework mappings, impact statements and operational claims will be included only where the detection logic and test evidence support them.
-
-## References
-
-- [Instructor assignment repository](https://github.com/Los-merengue/logs-and-detection)
-- [Wazuh documentation](https://documentation.wazuh.com/)
-- [Wazuh ruleset and decoder reference](https://documentation.wazuh.com/current/user-manual/ruleset/index.html)
+Training specification: [Instructor's Wazuh log analysis and detection exercises](https://github.com/Los-merengue/logs-and-detection).
