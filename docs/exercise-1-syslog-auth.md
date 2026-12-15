@@ -59,7 +59,7 @@ The first supplied authentication record was processed with `wazuh-logtest` afte
 | `srcport` | `51822` |
 | `auth_method` | `password` |
 
-![Wazuh logtest Phase 1 and Phase 2 output showing successful Gatekeeper field extraction](screenshots/exercise-1/ex1-decoder-phase2.png)
+![Wazuh logtest Phase 1 and Phase 2 output showing successful Gatekeeper field extraction](screenshots/exercise-1/ex1-decoder-phase2.jpg)
 
 *Figure 1. Wazuh 4.14.11 logtest output confirming pre-decoding of the Gatekeeper syslog event and extraction of all six application fields.*
 
