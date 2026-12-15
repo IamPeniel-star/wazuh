@@ -40,18 +40,10 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 ```text
 .
 ├── README.md
-├── custom/
-│   ├── decoders/
-│   └── rules/
 └── docs/
     ├── lab-environment.md
     ├── detection-methodology.md
-    ├── exercise-1-syslog-auth.md
-    └── screenshots/
-        ├── environment/
-        ├── exercise-1/
-        ├── exercise-2/
-        └── exercise-3/
+    └── exercise-1-syslog-auth.md
 ```
 
 The `custom/decoders/` and `custom/rules/` directories contain project-authored Wazuh XML configuration. Technical reports and original practical screenshots are maintained under `docs/`. Screenshots are embedded inline in the relevant report sections and are used only when they show genuine output from the lab.
