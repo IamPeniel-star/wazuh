@@ -80,6 +80,25 @@ A second supplied authentication record was processed in the same `wazuh-logtest
 
 *Figure 2. Phase 1 and Phase 2 output for the second Gatekeeper sample. The child decoder correctly extracts the changed source IP and port while retaining the expected field structure.*
 
+## Decoder validation — failed authentication
+
+The third supplied authentication record was processed by `wazuh-logtest`. Phase 1 identified the `bastion01` host and `gatekeeper` program. Phase 2 extracted the expected failed-authentication fields, including the targeted account and source address.
+
+| Field | Observed value |
+|---|---|
+| `login_result` | `Failed` |
+| `auth_type` | `password` |
+| `dstuser` | `admin` |
+| `srcip` | `203.0.113.45` |
+| `srcport` | `51822` |
+| `auth_method` | `password` |
+
+Phase 3 matched the currently available default rule `1002` at level 2. This is not the exercise's required custom failed-authentication rule `100203`; the custom rule set has not yet been implemented.
+
+![Wazuh logtest output showing Gatekeeper failed-authentication field extraction](../images/exercise-1/ex1-decoder-failed-authentication.png)
+
+*Figure 3. Phase 1 and Phase 2 confirm extraction of the failed authentication event. Phase 3 shows the default rule match before the custom Gatekeeper rules are installed.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
