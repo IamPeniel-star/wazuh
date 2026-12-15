@@ -147,6 +147,23 @@ The second successful-authentication sample was evaluated after the trusted-sour
 
 *Figure 6. Gatekeeper detection of a successful authentication from a source address other than the trusted jump host.*
 
+## Detection validation — failed authentication
+
+The supplied failed-authentication sample was evaluated through the Gatekeeper decoder and custom rule set. Phase 1 identified the `bastion01` host and `gatekeeper` program. Phase 2 extracted all six authentication fields, including result `Failed`, account `admin` and source `203.0.113.45`. Phase 3 matched custom rule `100203` at level `5`.
+
+| Validation element | Observed result |
+|---|---|
+| Authentication result | `Failed` |
+| Account | `admin` |
+| Source IP | `203.0.113.45` |
+| Source port | `51822` |
+| Matched rule | `100203` |
+| Alert level | `5` |
+
+![Wazuh logtest output showing Gatekeeper failed authentication matching rule 100203 at level 5](../images/exercise-1/ex1-rule-100203.png)
+
+*Figure 7. Gatekeeper detection of a failed authentication attempt, with the expected custom rule and severity.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
