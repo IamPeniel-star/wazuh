@@ -46,6 +46,23 @@ The instructor supplies three ordinary sample records and seven consecutive brut
 
 Decoder validation is based on the three Wazuh logtest phases: pre-decoding, decoded field extraction and rule filtering. A rule outcome is considered demonstrated only when the observed Phase 2 fields and Phase 3 rule ID and level support the expected classification.
 
+## Decoder validation — trusted successful authentication
+
+The first supplied authentication record was processed with `wazuh-logtest` after the parent and child decoders were configured. Phase 1 identified the syslog timestamp, host and program name. Phase 2 matched the `gatekeeper-auth` child decoder and extracted all six application fields:
+
+| Field | Observed value |
+|---|---|
+| `login_result` | `Accepted` |
+| `auth_type` | `password` |
+| `dstuser` | `jane` |
+| `srcip` | `10.20.30.40` |
+| `srcport` | `51822` |
+| `auth_method` | `password` |
+
+![Wazuh logtest Phase 1 and Phase 2 output showing successful Gatekeeper field extraction](screenshots/exercise-1/ex1-decoder-phase2.png)
+
+*Figure 1. Wazuh 4.14.11 logtest output confirming pre-decoding of the Gatekeeper syslog event and extraction of all six application fields.*
+
 ## Evidence interpretation
 
 Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
