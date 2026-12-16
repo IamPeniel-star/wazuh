@@ -185,27 +185,27 @@ The earlier unsuccessful replay was caused by malformed test records: one record
 
 ### Event progression and threshold match
 
-The following original terminal captures show the repeated-failure sequence in the same `wazuh-logtest` session. The first four events continue to match rule `100203`; the fifth event crosses the configured threshold and matches rule `100204`.
+The following original terminal captures document the repeated-failure sequence in one continuous `wazuh-logtest` session. Each event originates from `203.0.113.80`; the first four match rule `100203` at level 5, and the fifth event matches correlation rule `100204` at level 10. The displayed timestamps span 60 seconds, within the configured 120-second window.
 
-![First failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-1.jpg)
+![First failed authentication event from 203.0.113.80](../images/exercise-1/ex1-rule-100203-failure-1.png)
 
-*Figure 1. First failed authentication event; rule 100203 records the initial failure.*
+*Figure 8. First failed authentication event; rule 100203 records the initial failure.*
 
-![Second failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-2.jpg)
+![Second failed authentication event from 203.0.113.80](../images/exercise-1/ex1-rule-100203-failure-2.png)
 
-*Figure 2. Second event from the same source IP; the individual failure rule remains matched.*
+*Figure 9. Second event from the same source IP; the individual failure rule remains matched.*
 
-![Third failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-3.jpg)
+![Third failed authentication event from 203.0.113.80](../images/exercise-1/ex1-rule-100203-failure-3.png)
 
-*Figure 3. Third event in the sequence, with the same source IP and a distinct source port.*
+*Figure 10. Third event in the sequence, with the same source IP and a distinct source port.*
 
-![Fourth failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-4.jpg)
+![Fourth failed authentication event from 203.0.113.80](../images/exercise-1/ex1-rule-100203-failure-4.png)
 
-*Figure 4. Fourth event remains within the 120-second correlation window and continues to match rule 100203.*
+*Figure 11. Fourth event remains within the 120-second correlation window and continues to match rule 100203.*
 
-![Fifth failed authentication event triggers rule 100204](../screenshots/exercise-1/ex1-threshold-5.jpg)
+![Fifth failed authentication event triggers rule 100204](../images/exercise-1/ex1-rule-100204-fifth-failure.png)
 
-*Figure 5. Fifth event triggers rule 100204 at level 10; the output reports frequency 5.*
+*Figure 12. Fifth event triggers rule 100204 at level 10; the output reports frequency 5.*
 
 
 
