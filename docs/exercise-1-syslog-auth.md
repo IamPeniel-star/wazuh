@@ -93,7 +93,7 @@ The third supplied authentication record was processed by `wazuh-logtest`. Phase
 | `srcport` | `51822` |
 | `auth_method` | `password` |
 
-Phase 3 matched the currently available default rule `1002` at level 2. This is not the exercise's required custom failed-authentication rule `100203`; the custom rule set has not yet been implemented.
+During the initial decoder-only test, Phase 3 matched the available default rule `1002` at level 2. This was an intermediate state before the custom Gatekeeper rules were loaded. After the custom rules were installed and validated, the same failed-authentication event structure matched rule `100203` at level 5, as demonstrated in the detection validation below.
 
 ![Wazuh logtest output showing Gatekeeper failed-authentication field extraction](../images/exercise-1/ex1-decoder-failed-authentication.png)
 
@@ -164,9 +164,30 @@ The supplied failed-authentication sample was evaluated through the Gatekeeper d
 
 *Figure 7. Gatekeeper detection of a failed authentication attempt, with the expected custom rule and severity.*
 
+## Detection validation — repeated failures from one source
+
+The brute-force sequence was replayed in a single `wazuh-logtest` session using five failed-authentication events from source address `203.0.113.80`. The events were timestamped 15 seconds apart, so the complete sequence occurred within the configured 120-second correlation window. Each event decoded into the expected Gatekeeper fields and matched the individual failed-authentication rule `100203` at level 5. On the fifth event, Phase 3 matched correlation rule `100204` at level 10.
+
+| Validation element | Observed result |
+|---|---|
+| Source IP | `203.0.113.80` |
+| Authentication result | `Failed` for all five events |
+| Event interval | 15 seconds |
+| Correlation window | 120 seconds |
+| Individual event rule | `100203`, level 5 |
+| Threshold event | Fifth event |
+| Correlation rule | `100204`, level 10 |
+| Reported frequency | `5` |
+
+The first four events established the same-source failure sequence. The fifth event produced the expected high-severity correlation match. This confirms that the custom decoder supplies the source-IP field required by the correlation condition and that the rule's frequency threshold is reached in the test session.
+
+The earlier unsuccessful replay was caused by malformed test records: one record omitted the source port and another used `part` instead of `port`. Those inputs did not populate the custom decoder's expected fields, so the child rule could not match and the correlation counter did not advance. Replaying the correctly formed records resolved the issue without changing the detection logic.
+
+**Evidence note:** The five December 16 terminal captures supplied for this validation are the source evidence for the sequence. The final capture visibly shows rule `100204`, level `10`, and `frequency: '5'`. The original image files still need to be committed to the repository before this section can contain working inline image links.
+
 ## Evidence interpretation
 
-Screenshots in this report are reserved for original captures of the actual lab output. Captions identify the observed test and its significance. No result is represented as successful until the corresponding output has been inspected.
+Screenshots in this report are original captures of the actual lab output. Captions identify the observed test and its significance. A successful configuration test, a decoder match and a rule match are treated as separate claims; each is reported only where the corresponding output supports it.
 
 ## Source
 
