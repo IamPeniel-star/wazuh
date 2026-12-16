@@ -26,9 +26,9 @@ The rule set distinguishes benign traffic, known scanner user agents, sensitive-
 
 ### JSON audit events
 
-The `vaultsync` records carry JSON after a syslog header. The decoder chain must begin JSON parsing at the opening brace after the parent decoder. Nested actor attributes are expected to be available as dotted fields, and the rules combine event type, actor type, resource prefix and outcome where required.
+The `vaultsync` records carry JSON after a syslog header. The decoder chain begins JSON parsing at the opening brace after the parent decoder. Nested actor attributes are exposed as dotted fields, including `actor.name` and `actor.type`, alongside `event`, `outcome`, `resource` and `source_ip`.
 
-The service-account read, human production-secret read, denied read and audit/policy control-change cases must be tested separately.
+The Exercise 3 test set validates four distinct outcomes: a human successfully reading a production secret, a denied secret read, a successful audit-disable/policy-change event, and a benign secret-list event. The first three are expected to generate alerts at their configured severity levels; the benign baseline is expected to remain at Level 0 without an alert. The observed rule IDs and results are recorded in [Exercise 3 — Vaultsync JSON audit detection](exercise-3-vaultsync-json-audit.md).
 
 ## Validation discipline
 
