@@ -2,7 +2,7 @@
 
 ## Scope
 
-This exercise validates Wazuh decoding and rule evaluation for JSON audit records carried inside syslog messages from the fictional `vaultsync` service. The test focuses on production-secret access, denied secret access, and high-impact audit or policy changes.
+This exercise validates Wazuh decoding and rule evaluation for JSON audit records carried inside syslog messages from the fictional `vaultsync` service. The test set covers successful production-secret access, denied secret access, a sensitive audit-policy change, and benign activity that should not generate an alert.
 
 The parent decoder identifies the `vaultsync` program. Its child decoder invokes the JSON decoder after the parent match, exposing nested actor attributes and event fields for rule evaluation.
 
@@ -19,6 +19,8 @@ The observed `wazuh-logtest` output confirmed extraction of the following fields
 
 The host, timestamp and program name were also identified during pre-decoding.
 
+The decoder configuration was validated with `wazuh-analysisd -t`; the final test returned the analysis-engine rule-tree information without an XML parsing or rule-loading error.
+
 ## Detection: successful production-secret access
 
 A human actor named `alice` successfully read `prod/database/password` from source address `10.10.10.25`.
@@ -26,6 +28,10 @@ A human actor named `alice` successfully read `prod/database/password` from sour
 The event decoded successfully and matched **Rule 100401, Level 8**. The logtest output displayed `Alert to be generated.`
 
 **Observed result:** PASS.
+
+### Evidence — successful secret access
+
+![Vaultsync successful production-secret access: Rule 100401, Level 8](../images/exercise-3/vaultsync-successful-secret-access.png)
 
 ## Detection: denied secret access
 
@@ -37,14 +43,45 @@ The event decoded successfully and matched **Rule 100402, Level 10**. The logtes
 
 ### Evidence — denied secret access
 
-The terminal capture for this test shows the input record, the decoded JSON fields, and the final Rule 100402 match in the same `wazuh-logtest` session.
+![Vaultsync denied secret access: Rule 100402, Level 10](../images/exercise-3/vaultsync-denied-secret-access.png)
 
-> Evidence capture received in the project conversation on 16 December 2026. The original image asset still needs to be added to the repository before a Markdown image can be rendered here; no placeholder or fabricated image is used.
+## Detection: audit-policy modification
+
+A human actor named `admin` generated an `audit.disable` event against `audit/system` from source address `10.10.10.50`; the event outcome was `success`.
+
+The event decoded successfully and matched **Rule 100403, Level 12**. The rule description identified a critical audit or policy modification, and the logtest output displayed `Alert to be generated.` The rule's mail field was `True`.
+
+**Observed result:** PASS.
+
+### Evidence — audit-policy modification
+
+![Vaultsync audit disable event: Rule 100403, Level 12](../images/exercise-3/vaultsync-audit-disable-detection.png)
+
+## Benign baseline: routine secret listing
+
+A human actor named `alice` generated a successful `secret.list` event for `prod/database` from source address `10.10.10.25`.
+
+The event decoded successfully and matched **Rule 100400, Level 0**, described as a general Vaultsync audit event. The rule's mail field was `False`; no alert was generated.
+
+**Observed result:** PASS. The baseline event did not trigger a security alert.
+
+### Evidence — benign baseline
+
+![Vaultsync benign secret listing: Rule 100400, Level 0, no alert](../images/exercise-3/vaultsync-benign-baseline.png)
 
 ## Validation boundaries
 
-These results demonstrate parsing and rule matching in `wazuh-logtest`. They do not establish live log collection, endpoint-agent ingestion, dashboard visualization, external alert delivery or production readiness.
+These results demonstrate JSON field extraction and rule matching in `wazuh-logtest`. They do not establish live log collection, endpoint-agent ingestion, dashboard visualization, external alert delivery or production readiness.
 
 ## Test status
 
-The successful production-secret access and denied secret-access cases are verified. The remaining Exercise 3 event classes must be tested before the exercise can be considered fully validated.
+All four documented test cases passed in `wazuh-logtest`:
+
+| Test case | Rule | Level | Expected alert behavior | Observed result |
+|---|---:|---:|---|---|
+| Successful production-secret read | 100401 | 8 | Alert generated | PASS |
+| Denied secret read | 100402 | 10 | Alert generated | PASS |
+| Audit disable / policy modification | 100403 | 12 | Alert generated | PASS |
+| Benign secret listing | 100400 | 0 | No alert | PASS |
+
+The exercise's decoder configuration and the four rule outcomes are validated in the recorded logtest session. This completion statement is limited to the tested records and does not imply live ingestion or production deployment.
