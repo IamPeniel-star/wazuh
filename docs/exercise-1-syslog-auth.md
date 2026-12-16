@@ -183,7 +183,31 @@ The first four events established the same-source failure sequence. The fifth ev
 
 The earlier unsuccessful replay was caused by malformed test records: one record omitted the source port and another used `part` instead of `port`. Those inputs did not populate the custom decoder's expected fields, so the child rule could not match and the correlation counter did not advance. Replaying the correctly formed records resolved the issue without changing the detection logic.
 
-**Evidence note:** The five December 16 terminal captures supplied for this validation are the source evidence for the sequence. The final capture visibly shows rule `100204`, level `10`, and `frequency: '5'`. The original image files still need to be committed to the repository before this section can contain working inline image links.
+### Event progression and threshold match
+
+The following original terminal captures show the repeated-failure sequence in the same `wazuh-logtest` session. The first four events continue to match rule `100203`; the fifth event crosses the configured threshold and matches rule `100204`.
+
+![First failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-1.jpg)
+
+*Figure 1. First failed authentication event; rule 100203 records the initial failure.*
+
+![Second failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-2.jpg)
+
+*Figure 2. Second event from the same source IP; the individual failure rule remains matched.*
+
+![Third failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-3.jpg)
+
+*Figure 3. Third event in the sequence, with the same source IP and a distinct source port.*
+
+![Fourth failed authentication event from 203.0.113.80](../screenshots/exercise-1/ex1-threshold-4.jpg)
+
+*Figure 4. Fourth event remains within the 120-second correlation window and continues to match rule 100203.*
+
+![Fifth failed authentication event triggers rule 100204](../screenshots/exercise-1/ex1-threshold-5.jpg)
+
+*Figure 5. Fifth event triggers rule 100204 at level 10; the output reports frequency 5.*
+
+
 
 ## Evidence interpretation
 
