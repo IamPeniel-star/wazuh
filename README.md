@@ -8,7 +8,7 @@ The project implements three log-analysis scenarios supplied for the training la
 |---|---|---|
 | Authentication | Syslog — `gatekeeper` | Trusted and untrusted successful logins, failed authentication and repeated failures |
 | Web access | Headerless key/value records — `edgeproxy` | Scanner user agents, sensitive paths, HTTP 404 responses and repeated 404 activity |
-| Audit events | JSON carried in syslog — `vaultsync` | Successful and denied secret access, and sensitive audit or policy changes |
+| Audit events | JSON carried in syslog — `vaultsync` | Successful and denied secret access, audit-policy changes and benign baseline validation |
 
 All services, users, hosts and example IP addresses are fictional or documentation-reserved training data. The lab is for controlled learning and validation.
 
@@ -40,13 +40,20 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 ```text
 .
 ├── README.md
-└── docs/
-    ├── lab-environment.md
-    ├── detection-methodology.md
-    └── exercise-1-syslog-auth.md
+├── docs/
+│   ├── lab-environment.md
+│   ├── detection-methodology.md
+│   ├── exercise-1-syslog-auth.md
+│   └── exercise-3-vaultsync-json-audit.md
+└── images/
+    └── exercise-3/
+        ├── vaultsync-successful-secret-access.png
+        ├── vaultsync-denied-secret-access.png
+        ├── vaultsync-audit-disable-detection.png
+        └── vaultsync-benign-baseline.png
 ```
 
-The `custom/decoders/` and `custom/rules/` directories contain project-authored Wazuh XML configuration. Technical reports and original practical screenshots are maintained under `docs/`. Screenshots are embedded inline in the relevant report sections and are used only when they show genuine output from the lab.
+The `custom/decoders/` and `custom/rules/` directories contain project-authored Wazuh XML configuration. Technical reports are maintained under `docs/`. Original practical screenshots are stored under `images/` and embedded inline in the relevant report sections. Evidence images are genuine captures of lab output.
 
 ## Lab platform
 
@@ -69,5 +76,6 @@ Exercise reports record the actual observed fields, rule IDs, levels and test ou
 - [Lab environment](docs/lab-environment.md)
 - [Detection methodology](docs/detection-methodology.md)
 - [Exercise 1 — Syslog authentication](docs/exercise-1-syslog-auth.md)
+- [Exercise 3 — Vaultsync JSON audit detection](docs/exercise-3-vaultsync-json-audit.md)
 
 Training specification: [Instructor's Wazuh log analysis and detection exercises](https://github.com/Los-merengue/logs-and-detection).
