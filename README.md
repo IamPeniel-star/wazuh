@@ -41,9 +41,12 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 .
 ├── README.md
 ├── configs/
-│   └── exercise-1/
-│       ├── gatekeeper_decoder.xml
-│       └── gatekeeper_rules.xml
+│   ├── exercise-1/
+│   │   ├── gatekeeper_decoder.xml
+│   │   └── gatekeeper_rules.xml
+│   └── exercise-2/
+│       ├── edgeproxy_decoder.xml
+│       └── edgeproxy_rules.xml
 ├── docs/
 │   ├── lab-environment.md
 │   ├── detection-methodology.md
@@ -65,7 +68,7 @@ Decoder development focuses on accurate field extraction. Rule development uses 
         └── vaultsync-benign-baseline.png
 ```
 
-The repository tracks the project overview, environment and methodology reports, exercise reports, preserved Wazuh configurations, and original practical screenshots. The Gatekeeper decoder and rules used in Exercise 1 are stored under `configs/exercise-1/`. Technical reports are maintained under `docs/`; evidence images are stored under `images/` and embedded inline in the relevant reports. Configuration files for the remaining exercises will be added when their exact lab versions have been retrieved and checked.
+The repository tracks the project overview, environment and methodology reports, exercise reports, preserved Wazuh configurations, and original practical screenshots. The Gatekeeper decoder and rules are stored under `configs/exercise-1/`; the Edgeproxy decoder and rules are stored under `configs/exercise-2/`. Technical reports are maintained under `docs/`; evidence images are stored under `images/` and embedded inline in the relevant reports. The Vaultsync configuration files will be added when their exact lab versions have been retrieved and checked.
 
 ## Lab platform
 
