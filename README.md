@@ -44,8 +44,12 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 │   ├── lab-environment.md
 │   ├── detection-methodology.md
 │   ├── exercise-1-syslog-auth.md
+│   ├── exercise-2-edgeproxy-web-access.md
 │   └── exercise-3-vaultsync-json-audit.md
 └── images/
+    ├── exercise-1/
+    ├── exercise-2/
+    │   └── edgeproxy-scanner-detection-rule-100301.png
     └── exercise-3/
         ├── vaultsync-successful-secret-access.png
         ├── vaultsync-denied-secret-access.png
@@ -76,6 +80,7 @@ Exercise reports record the actual observed fields, rule IDs, levels and test ou
 - [Lab environment](docs/lab-environment.md)
 - [Detection methodology](docs/detection-methodology.md)
 - [Exercise 1 — Syslog authentication](docs/exercise-1-syslog-auth.md)
+- [Exercise 2 — Edgeproxy web access detection](docs/exercise-2-edgeproxy-web-access.md)
 - [Exercise 3 — Vaultsync JSON audit detection](docs/exercise-3-vaultsync-json-audit.md)
 
 Training specification: [Instructor's Wazuh log analysis and detection exercises](https://github.com/Los-merengue/logs-and-detection).
