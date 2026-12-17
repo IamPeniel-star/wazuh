@@ -57,7 +57,7 @@ Decoder development focuses on accurate field extraction. Rule development uses 
         └── vaultsync-benign-baseline.png
 ```
 
-The `custom/decoders/` and `custom/rules/` directories contain project-authored Wazuh XML configuration. Technical reports are maintained under `docs/`. Original practical screenshots are stored under `images/` and embedded inline in the relevant report sections. Evidence images are genuine captures of lab output.
+The repository currently tracks the project overview, environment and methodology reports, exercise reports, and original practical screenshots. The Wazuh XML decoder and rule configurations were created and tested in the Ubuntu lab environment but are not included in the current repository snapshot. Technical reports are maintained under `docs/`; evidence images are stored under `images/` and embedded inline in the relevant reports.
 
 ## Lab platform
 
