@@ -49,7 +49,10 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 └── images/
     ├── exercise-1/
     ├── exercise-2/
-    │   └── edgeproxy-scanner-detection-rule-100301.png
+    │   ├── edgeproxy-scanner-detection-rule-100301.png
+    │   ├── edgeproxy-sensitive-path-rule-100302.png
+    │   ├── edgeproxy-individual-http-404-rule-100303.png
+    │   └── edgeproxy-repeated-404-correlation-rule-100304.png
     └── exercise-3/
         ├── vaultsync-successful-secret-access.png
         ├── vaultsync-denied-secret-access.png
