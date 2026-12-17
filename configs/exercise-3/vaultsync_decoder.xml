@@ -1,0 +1,8 @@
+<decoder name="vaultsync">
+    <program_name>^vaultsync$</program_name>
+</decoder>
+
+<decoder name="vaultsync-json">
+    <parent>vaultsync</parent>
+    <plugin_decoder offset="after_parent">JSON_Decoder</plugin_decoder>
+</decoder>
