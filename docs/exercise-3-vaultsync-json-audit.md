@@ -85,3 +85,18 @@ All four documented test cases passed in `wazuh-logtest`:
 | Benign secret listing | 100400 | 0 | No alert | PASS |
 
 The exercise's decoder configuration and the four rule outcomes are validated in the recorded logtest session. This completion statement is limited to the tested records and does not imply live ingestion or production deployment.
+
+## Preserved configuration files and Wazuh analysis test
+
+The Vaultsync decoder and custom audit rules displayed in the Ubuntu lab have been preserved in the repository:
+
+- [Vaultsync decoder](../configs/exercise-3/vaultsync_decoder.xml)
+- [Vaultsync rules](../configs/exercise-3/vaultsync_rules.xml)
+
+On 17 December 2026, the Wazuh analysis configuration test was run after the Vaultsync configuration was present in the lab:
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+```
+
+The command returned to the shell without a decoder or rule configuration error. The visible output was an informational rule-tree memory-threshold message. This records the observed Wazuh-native configuration test result; it does not claim live event ingestion or external alert delivery.
