@@ -22,7 +22,7 @@ The frequency test must remain in one interactive `wazuh-logtest` session. The s
 
 The `edgeproxy` format has no syslog header. Decoder selection therefore relies on a prematch over the application record. The field extraction must preserve the complete request path and remove the surrounding quotation marks from the user-agent value.
 
-The rule set distinguishes benign traffic, known scanner user agents, sensitive-path requests, an individual 404 response and repeated 404 responses. The frequency test must use one logtest session. Per-source correlation is a specific validation point because headerless records may behave differently from syslog records in some environments; any deviation must be documented as an observed result, not generalized into an unverified product defect.
+The rule set distinguishes benign traffic, known scanner user agents, sensitive-path requests, an individual 404 response and repeated 404 responses. The scanner rule (100301, level 7) has been verified with a decoded `sqlmap/1.8` user-agent record; the initial mismatch was traced to a misspelled `splmap` token in the rule expression, which was corrected to `sqlmap`. The remaining Edgeproxy child rules and frequency behavior still require their own captured tests. The frequency test must use one logtest session. Per-source correlation is a specific validation point because headerless records may behave differently from syslog records in some environments; any deviation must be documented as an observed result, not generalized into an unverified product defect. See [Exercise 2 — Edgeproxy web access detection](exercise-2-edgeproxy-web-access.md) for the observed test and evidence.
 
 ### JSON audit events
 
