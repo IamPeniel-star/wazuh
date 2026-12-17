@@ -129,13 +129,39 @@ Phase 1 completed pre-decoding. Phase 2 selected the `edgeproxy` decoder and ext
 
 This confirms the individual-404 detection rule against the supplied test record in `wazuh-logtest`. It does not establish repeated-event correlation, live proxy log collection or external alert delivery.
 
+## Repeated HTTP 404 correlation validation — rule 100304
+
+A sequence of repeated HTTP 404 records from the same source address was submitted in one `wazuh-logtest` session. The records used source IP `198.51.100.25`, HTTP method `GET`, status code `404` and the browser user agent `Mozilla/5.0`. The request paths advanced through the missing-resource test sequence.
+
+On the eighth matching event, Phase 3 matched correlation rule `100304` at level `10`. The output identified the rule description as `Edgeproxy: repeated HTTP 404 responses from the same source IP.` and showed `frequency: '8'`, `firedtimes: '1'` and `Alert to be generated.`
+
+| Validation element | Observed result |
+|---|---|
+| Decoder | `edgeproxy` |
+| Source IP | `198.51.100.25` |
+| HTTP method | `GET` |
+| HTTP status | `404` |
+| Correlation threshold | 8 matching events |
+| Configured time window | 60 seconds |
+| Matched rule | `100304` |
+| Alert level | `10` |
+| Observed frequency | `8` |
+| Rule firing count in this test | `1` |
+| Logtest result | Alert to be generated |
+
+![Wazuh logtest output showing the repeated HTTP 404 correlation rule 100304 firing at level 10 after eight matching events](../images/exercise-2/edgeproxy-repeated-404-correlation-rule-100304.png)
+
+*Figure 4. Original Wazuh 4.14.11 logtest capture showing the repeated-404 correlation rule 100304 matching at level 10 with a frequency of eight.*
+
+This validates the configured repeated-404 correlation behavior in `wazuh-logtest` for the supplied sequence. It demonstrates rule correlation against test records; it does not establish live proxy log collection, dashboard visualization or external alert delivery.
+
 ## Recorded outcome
 
-The captured tests establish successful Edgeproxy field extraction and three custom detections: scanner-user-agent rule `100301` at level 7, sensitive-path rule `100302` at level 6 and individual HTTP 404 rule `100303` at level 4. Repeated-404 correlation under rule `100304` is configured but is not claimed as validated in this report.
+The captured tests establish successful Edgeproxy field extraction and four custom detections: scanner-user-agent rule `100301` at level 7, sensitive-path rule `100302` at level 6, individual HTTP 404 rule `100303` at level 4 and repeated-404 correlation rule `100304` at level 10. The correlation test produced its match on the eighth matching event from source IP `198.51.100.25`.
 
 ## Evidence and reporting standard
 
-The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document scanner detection (`edgeproxy-scanner-detection-rule-100301.png`), sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`) and individual HTTP 404 detection (`edgeproxy-individual-http-404-rule-100303.png`). The report distinguishes decoded fields and rule matches so that each claim is tied to observed Wazuh output.
+The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document scanner detection (`edgeproxy-scanner-detection-rule-100301.png`), sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`), individual HTTP 404 detection (`edgeproxy-individual-http-404-rule-100303.png`) and repeated-404 correlation (`edgeproxy-repeated-404-correlation-rule-100304.png`). Each result is reported against the corresponding observed Wazuh logtest output.
 
 ## Source
 
