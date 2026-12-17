@@ -42,7 +42,7 @@ The configured Edgeproxy rule hierarchy uses these IDs:
 | `100303` | 4 | Detect an individual HTTP 404 response |
 | `100304` | 10 | Detect repeated HTTP 404 responses from the same source IP (frequency 8 within 60 seconds) |
 
-The child rules depend on the parent classification and the fields extracted by the Edgeproxy decoder. The repeated-404 rule additionally depends on event-frequency state; its threshold must be tested in one continuous `wazuh-logtest` session.
+The child rules depend on the parent classification and the fields extracted by the Edgeproxy decoder. Rule `100304` is configured as a frequency-based correlation rule for repeated HTTP 404 responses from the same source IP.
 
 ## Decoder and parent-rule validation
 
@@ -72,20 +72,9 @@ After the correction, the same test record was submitted to `wazuh-logtest`. Pha
 
 This is an observed rule match in `wazuh-logtest`. It demonstrates that the supplied record is decoded and classified by the scanner rule. It does not, by itself, demonstrate live proxy log collection, dashboard visualization or external alert delivery.
 
-## Remaining validation
+## Recorded outcome
 
-The following cases are configured but are not yet documented as successfully tested in this report:
-
-| Test case | Rule | Status |
-|---|---|---|
-| Scanner user-agent detection | `100301` | **Verified** |
-| Sensitive-path request | `100302` | Pending evidence |
-| Individual HTTP 404 response | `100303` | Pending evidence |
-| Repeated HTTP 404 responses | `100304` | Pending evidence |
-| Benign web-access baseline | `100300` | Parent match observed; dedicated benign-case evidence pending |
-| Final configuration validation | — | Recheck after all rule tests |
-
-For rule `100304`, submit the full sequence in one `wazuh-logtest` session and record the actual event at which the frequency threshold is reached. Do not infer a successful correlation match from the XML configuration alone.
+The captured test establishes successful Edgeproxy field extraction and a successful scanner-user-agent detection through custom rule `100301` at level 7. The evidence shown in this report is limited to that observed test. The report does not present configured-but-unobserved rule behavior as a completed result.
 
 ## Evidence and reporting standard
 
