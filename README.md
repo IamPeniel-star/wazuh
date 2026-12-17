@@ -40,6 +40,10 @@ Decoder development focuses on accurate field extraction. Rule development uses 
 ```text
 .
 ├── README.md
+├── configs/
+│   └── exercise-1/
+│       ├── gatekeeper_decoder.xml
+│       └── gatekeeper_rules.xml
 ├── docs/
 │   ├── lab-environment.md
 │   ├── detection-methodology.md
@@ -61,7 +65,7 @@ Decoder development focuses on accurate field extraction. Rule development uses 
         └── vaultsync-benign-baseline.png
 ```
 
-The repository currently tracks the project overview, environment and methodology reports, exercise reports, and original practical screenshots. The Wazuh XML decoder and rule configurations were created and tested in the Ubuntu lab environment but are not included in the current repository snapshot. Technical reports are maintained under `docs/`; evidence images are stored under `images/` and embedded inline in the relevant reports.
+The repository tracks the project overview, environment and methodology reports, exercise reports, preserved Wazuh configurations, and original practical screenshots. The Gatekeeper decoder and rules used in Exercise 1 are stored under `configs/exercise-1/`. Technical reports are maintained under `docs/`; evidence images are stored under `images/` and embedded inline in the relevant reports. Configuration files for the remaining exercises will be added when their exact lab versions have been retrieved and checked.
 
 ## Lab platform
 
