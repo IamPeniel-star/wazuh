@@ -72,13 +72,41 @@ After the correction, the same test record was submitted to `wazuh-logtest`. Pha
 
 This is an observed rule match in `wazuh-logtest`. It demonstrates that the supplied record is decoded and classified by the scanner rule. It does not, by itself, demonstrate live proxy log collection, dashboard visualization or external alert delivery.
 
+## Sensitive-path detection validation — rule 100302
+
+A benign-looking browser request to the sensitive `/admin` path was submitted to `wazuh-logtest`:
+
+```text
+2026-11-02T09:33:10Z edgeproxy src=198.51.100.25 method=GET uri=/admin status=200 bytes=512 ua="Mozilla/5.0"
+```
+
+Phase 1 identified the headerless Edgeproxy event. Phase 2 extracted the expected fields, including source IP `198.51.100.25`, method `GET`, request path `/admin`, status code `200`, bytes sent `512` and user agent `Mozilla/5.0`. Phase 3 matched custom rule `100302` at level `6`, with the description `Edgeproxy: request to a sensitive web resource.` The output stated `Alert to be generated.`
+
+| Validation element | Observed result |
+|---|---|
+| Decoder | `edgeproxy` |
+| Request path | `/admin` |
+| Source IP | `198.51.100.25` |
+| HTTP method | `GET` |
+| HTTP status | `200` |
+| User agent | `Mozilla/5.0` |
+| Matched rule | `100302` |
+| Alert level | `6` |
+| Logtest result | Alert to be generated |
+
+![Wazuh logtest output showing Edgeproxy sensitive-path request to /admin matching rule 100302 at level 6](../images/exercise-2/edgeproxy-sensitive-path-rule-100302.png)
+
+*Figure 2. Original Wazuh 4.14.11 logtest capture showing Phase 2 extraction of the /admin request and Phase 3 match of sensitive-path rule 100302 at level 6.*
+
+This observed match demonstrates that the configured sensitive-path rule detects the tested `/admin` request even though the HTTP response status is 200. It is a rule match against a supplied test record, not evidence of live proxy monitoring.
+
 ## Recorded outcome
 
-The captured test establishes successful Edgeproxy field extraction and a successful scanner-user-agent detection through custom rule `100301` at level 7. The evidence shown in this report is limited to that observed test. The report does not present configured-but-unobserved rule behavior as a completed result.
+The captured tests establish successful Edgeproxy field extraction and two custom detections: scanner-user-agent rule `100301` at level 7 and sensitive-path rule `100302` at level 6. The evidence shown in this report is limited to these observed tests. The report does not present configured-but-unobserved rule behavior as a completed result.
 
 ## Evidence and reporting standard
 
-The screenshot embedded above is the original practical evidence uploaded to `images/exercise-2/edgeproxy-scanner-detection-rule-100301.png`. The report distinguishes decoder output, parent-rule classification and the scanner-specific alert so that each claim is tied to the observed Wazuh output.
+The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document the scanner detection (`edgeproxy-scanner-detection-rule-100301.png`) and the sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`). The report distinguishes decoded fields and rule matches so that each claim is tied to observed Wazuh output.
 
 ## Source
 
