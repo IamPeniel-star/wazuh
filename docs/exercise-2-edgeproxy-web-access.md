@@ -193,3 +193,18 @@ The screenshots embedded above are original practical evidence stored under `ima
 ## Source
 
 Exercise specification and supplied records: [Instructor — Wazuh log analysis and detection exercises](https://github.com/Los-merengue/logs-and-detection).
+
+## Preserved configuration files and Wazuh analysis test
+
+The Edgeproxy decoder and custom detection rules shown in the Ubuntu lab have been preserved in the repository:
+
+- [Edgeproxy decoder](../configs/exercise-2/edgeproxy_decoder.xml)
+- [Edgeproxy rules](../configs/exercise-2/edgeproxy_rules.xml)
+
+On 17 December 2026, after the Edgeproxy configuration was present in the Wazuh lab, the Wazuh analysis configuration test was run:
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+```
+
+The command returned to the shell without a decoder or rule configuration error. The visible output was an informational rule-tree memory-threshold message. This records the observed Wazuh-native configuration test result; it does not claim live event ingestion or alert delivery.
