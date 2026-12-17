@@ -1,0 +1,9 @@
+<decoder name="edgeproxy">
+    <prematch type="pcre2">^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z edgeproxy src=</prematch>
+</decoder>
+
+<decoder name="edgeproxy-fields">
+    <parent>edgeproxy</parent>
+    <regex type="pcre2" offset="after_parent">(\S+) method=(\S+) uri=(\S+) status=(\d+) bytes=(\d+) ua="([^"]*)"</regex>
+    <order>srcip,http_method,request_path,status_code,bytes_sent,user_agent</order>
+</decoder>
