@@ -1,0 +1,35 @@
+<group name="local,vaultsync,">
+    <!-- Vaultsync audit event classification -->
+    <rule id="100400" level="0">
+        <decoded_as>vaultsync</decoded_as>
+        <description>Vaultsync: audit event.</description>
+    </rule>
+
+    <!-- Successful human access to production secrets -->
+    <rule id="100401" level="8">
+        <if_sid>100400</if_sid>
+        <field name="event">^secret\.read$</field>
+        <field name="actor.type">^human$</field>
+        <field name="resource" type="pcre2">^prod/</field>
+        <field name="outcome">^success$</field>
+        <description>Vaultsync: human successfully accessed a production secret.</description>
+        <group>vault_access,production_access,</group>
+    </rule>
+
+    <!-- Denied secret access -->
+    <rule id="100402" level="10">
+        <if_sid>100400</if_sid>
+        <field name="event">^secret\.read$</field>
+        <field name="outcome">^denied$</field>
+        <description>Vaultsync: secret access denied.</description>
+        <group>vault_access,access_denied,</group>
+    </rule>
+
+    <!-- Critical audit or policy changes -->
+    <rule id="100403" level="12">
+        <if_sid>100400</if_sid>
+        <field name="event" type="pcre2">^(audit\.disable|policy\.delete)$</field>
+        <description>Vaultsync: critical audit or policy modification detected.</description>
+        <group>audit_tampering,policy_change,</group>
+    </rule>
+</group>
