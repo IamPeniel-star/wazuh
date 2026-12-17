@@ -2,7 +2,7 @@
 
 ## Scope
 
-This exercise validates Wazuh decoding and rule evaluation for JSON audit records carried inside syslog messages from the fictional `vaultsync` service. The test set covers successful production-secret access, denied secret access, a sensitive audit-policy change, and benign activity that should not generate an alert.
+This exercise validates Wazuh decoding and rule evaluation for JSON audit records carried inside syslog messages from the fictional `vaultsync` service. The test set covers successful production-secret access, denied secret access, a sensitive audit-policy change, and a benign baseline event that was confirmed not to generate an alert.
 
 The parent decoder identifies the `vaultsync` program. Its child decoder invokes the JSON decoder after the parent match, exposing nested actor attributes and event fields for rule evaluation.
 
