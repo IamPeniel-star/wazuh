@@ -155,13 +155,40 @@ On the eighth matching event, Phase 3 matched correlation rule `100304` at level
 
 This validates the configured repeated-404 correlation behavior in `wazuh-logtest` for the supplied sequence. It demonstrates rule correlation against test records; it does not establish live proxy log collection, dashboard visualization or external alert delivery.
 
+## Instructor-provided forced-browsing validation — rule 100304
+
+The correlation rule was additionally tested against the exact ten records supplied in the instructor's `forcedbrowse-logs.txt`, pasted in order within one `wazuh-logtest` session. All ten records used source IP `203.0.113.99`, method `GET`, status `404`, 162 bytes and user agent `Mozilla/5.0`, with timestamps spanning ten seconds and paths `/probe01` through `/probe10`.
+
+The screenshot captures the eighth record (`/probe08`) and shows Phase 2 decoding the expected Edgeproxy fields. Phase 3 matched rule `100304` at level `10`, with `frequency: '8'`, `firedtimes: '1'` and the message `Alert to be generated.` The next record shown (`/probe09`) matched the individual-404 rule `100303` at level `4`, confirming the per-event 404 classification after the correlation event.
+
+| Validation element | Observed result |
+|---|---|
+| Instructor source file | `forcedbrowse-logs.txt` |
+| Source IP | `203.0.113.99` |
+| Sequence | `/probe01` through `/probe10` |
+| Matching response status | `404` |
+| Time span of supplied records | 10 seconds |
+| Eighth event | `/probe08` |
+| Eighth-event rule | `100304` |
+| Eighth-event level | `10` |
+| Observed frequency | `8` |
+| Rule firing count shown | `1` |
+| Ninth event | `/probe09` |
+| Ninth-event rule | `100303`, level `4` |
+
+![Wazuh logtest output showing instructor-provided forced-browsing event eight matching rule 100304 at level 10, followed by event nine matching rule 100303](../images/exercise-2/edgeproxy-instructor-forced-browsing-rule-100304.png)
+
+*Figure 5. Original Wazuh 4.14.11 logtest capture from the instructor-provided forced-browsing sequence. The eighth event from 203.0.113.99 triggers rule 100304 at level 10; the ninth event is classified by rule 100303 at level 4.*
+
+This is a successful correlation test against the instructor's exact supplied records. It confirms the configured threshold is reached on the eighth matching 404 in the same-source-IP sequence. The evidence is from `wazuh-logtest`; it does not establish live proxy log collection, dashboard visualization or external alert delivery.
+
 ## Recorded outcome
 
-The captured tests establish successful Edgeproxy field extraction and four custom detections: scanner-user-agent rule `100301` at level 7, sensitive-path rule `100302` at level 6, individual HTTP 404 rule `100303` at level 4 and repeated-404 correlation rule `100304` at level 10. The correlation test produced its match on the eighth matching event from source IP `198.51.100.25`.
+The captured tests establish successful Edgeproxy field extraction and four custom detections: scanner-user-agent rule `100301` at level 7, sensitive-path rule `100302` at level 6, individual HTTP 404 rule `100303` at level 4 and repeated-404 correlation rule `100304` at level 10. The correlation rule was observed matching on the eighth event in two same-source-IP test sequences: the earlier test from `198.51.100.25` and the instructor-provided forced-browsing sequence from `203.0.113.99`.
 
 ## Evidence and reporting standard
 
-The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document scanner detection (`edgeproxy-scanner-detection-rule-100301.png`), sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`), individual HTTP 404 detection (`edgeproxy-individual-http-404-rule-100303.png`) and repeated-404 correlation (`edgeproxy-repeated-404-correlation-rule-100304.png`). Each result is reported against the corresponding observed Wazuh logtest output.
+The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document scanner detection (`edgeproxy-scanner-detection-rule-100301.png`), sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`), individual HTTP 404 detection (`edgeproxy-individual-http-404-rule-100303.png`), repeated-404 correlation using the earlier test sequence (`edgeproxy-repeated-404-correlation-rule-100304.png`) and the instructor-provided forced-browsing sequence (`edgeproxy-instructor-forced-browsing-rule-100304.png`). Each result is reported against the corresponding observed Wazuh logtest output.
 
 ## Source
 
