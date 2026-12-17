@@ -100,13 +100,42 @@ Phase 1 identified the headerless Edgeproxy event. Phase 2 extracted the expecte
 
 This observed match demonstrates that the configured sensitive-path rule detects the tested `/admin` request even though the HTTP response status is 200. It is a rule match against a supplied test record, not evidence of live proxy monitoring.
 
+## Individual HTTP 404 detection validation — rule 100303
+
+The following simulated Edgeproxy record was submitted to `wazuh-logtest`:
+
+```text
+2026-11-02T09:33:00Z edgeproxy src=198.51.100.25 method=GET uri=/missing-1 status=404 bytes=128 ua="Mozilla/5.0"
+```
+
+Phase 1 completed pre-decoding. Phase 2 selected the `edgeproxy` decoder and extracted the request metadata. Phase 3 matched custom rule `100303` at level `4`, with the description `Edgeproxy: HTTP 404 response.` The logtest output stated `Alert to be generated.`
+
+| Validation element | Observed result |
+|---|---|
+| Decoder | `edgeproxy` |
+| Request path | `/missing-1` |
+| Source IP | `198.51.100.25` |
+| HTTP method | `GET` |
+| HTTP status | `404` |
+| Bytes sent | `128` |
+| User agent | `Mozilla/5.0` |
+| Matched rule | `100303` |
+| Alert level | `4` |
+| Logtest result | Alert to be generated |
+
+![Wazuh logtest output showing an individual Edgeproxy HTTP 404 response matching rule 100303 at level 4](../images/exercise-2/edgeproxy-individual-http-404-rule-100303.png)
+
+*Figure 3. Original Wazuh 4.14.11 logtest capture showing Phase 2 extraction of the /missing-1 request and Phase 3 match of HTTP 404 rule 100303 at level 4.*
+
+This confirms the individual-404 detection rule against the supplied test record in `wazuh-logtest`. It does not establish repeated-event correlation, live proxy log collection or external alert delivery.
+
 ## Recorded outcome
 
-The captured tests establish successful Edgeproxy field extraction and two custom detections: scanner-user-agent rule `100301` at level 7 and sensitive-path rule `100302` at level 6. The evidence shown in this report is limited to these observed tests. The report does not present configured-but-unobserved rule behavior as a completed result.
+The captured tests establish successful Edgeproxy field extraction and three custom detections: scanner-user-agent rule `100301` at level 7, sensitive-path rule `100302` at level 6 and individual HTTP 404 rule `100303` at level 4. Repeated-404 correlation under rule `100304` is configured but is not claimed as validated in this report.
 
 ## Evidence and reporting standard
 
-The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document the scanner detection (`edgeproxy-scanner-detection-rule-100301.png`) and the sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`). The report distinguishes decoded fields and rule matches so that each claim is tied to observed Wazuh output.
+The screenshots embedded above are original practical evidence stored under `images/exercise-2/`. They document scanner detection (`edgeproxy-scanner-detection-rule-100301.png`), sensitive-path detection (`edgeproxy-sensitive-path-rule-100302.png`) and individual HTTP 404 detection (`edgeproxy-individual-http-404-rule-100303.png`). The report distinguishes decoded fields and rule matches so that each claim is tied to observed Wazuh output.
 
 ## Source
 
