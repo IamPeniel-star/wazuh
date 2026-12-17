@@ -216,3 +216,19 @@ Screenshots in this report are original captures of the actual lab output. Capti
 ## Source
 
 Exercise specification and supplied records: [Instructor — Exercise 1: Syslog Authentication](https://github.com/Los-merengue/logs-and-detection/tree/main/exercises/exercise-1-syslog-auth).
+
+## Preserved configuration files and final analysis test
+
+The exact Gatekeeper decoder and custom rule definitions used in the Ubuntu lab have been preserved in the repository:
+
+- [Gatekeeper decoder](../configs/exercise-1/gatekeeper_decoder.xml)
+- [Gatekeeper rules](../configs/exercise-1/gatekeeper_rules.xml)
+
+On 17 December 2026, the Wazuh analysis configuration test was run against the lab configuration with:
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+```
+
+The command returned to the shell without a decoder or rule configuration error. Its visible output was an informational rule-tree memory-threshold message. This is the Wazuh-native configuration test result; the earlier Python standard-library XML parse attempt was not an appropriate validator for Wazuh's multi-definition decoder file and is not treated as a Wazuh configuration failure.
+
