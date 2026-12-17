@@ -2,44 +2,40 @@
 
 ## Log-processing model
 
-Each exercise follows the Wazuh analysis pipeline:
+The project uses the Wazuh analysis pipeline to interpret application logs:
 
-1. **Pre-decoding** identifies syslog header information when available, including timestamp, hostname and program name.
-2. **Decoding** extracts application-specific fields from the message body. The project uses parent/child decoders, PCRE2 expressions, prematch logic and the JSON decoder plugin as appropriate to each format.
-3. **Rule evaluation** applies conditions to decoded fields and correlates repeated events where the exercise requires frequency-based detection.
+1. **Pre-decoding** identifies syslog header information when present, including timestamp, hostname and program name.
+2. **Decoding** extracts application-specific fields from the message body. The exercises use parent/child decoders, PCRE2 expressions, prematch logic and the JSON decoder plugin.
+3. **Rule evaluation** classifies decoded events and, for the Gatekeeper and Edgeproxy scenarios, evaluates frequency-based event correlation.
 
-The three phases are inspected separately in `wazuh-logtest`. A rule match is not considered validated merely because a decoder loaded or a configuration file was written.
+The three processing phases are examined through `wazuh-logtest`. Configuration syntax and rule loading are checked with `wazuh-analysisd -t`. These checks establish configuration validity and test-record behavior; they do not establish live log collection or production deployment.
 
-## Exercise-specific engineering concerns
+## Exercise-specific implementation
 
-### Authentication events
+### Authentication events — Gatekeeper
 
-The `gatekeeper` format includes a syslog program name and an application message containing result, authentication type, username, source IP, source port and method. The rule set distinguishes a successful authentication from the trusted jump host, a successful authentication from another source, a failed authentication and repeated failures from one source address.
+The `gatekeeper` format uses a syslog program name and an application message containing result, authentication type, username, source IP, source port and method. The custom decoder extracts these application fields.
 
-The frequency test must remain in one interactive `wazuh-logtest` session. The source-IP correlation behavior must be observed in the actual manager rather than inferred from the XML alone.
+The rule set distinguishes trusted successful authentication, successful authentication from another source, individual failed authentication and repeated failures from one source address. The Exercise 1 report records the observed matches for rules `100201`, `100202`, `100203` and the fifth-event correlation match `100204`.
 
-### Reverse-proxy access events
+### Reverse-proxy access events — Edgeproxy
 
-The `edgeproxy` format has no syslog header. Decoder selection therefore relies on a prematch over the application record. The field extraction must preserve the complete request path and remove the surrounding quotation marks from the user-agent value.
+The `edgeproxy` format has no syslog header. Decoder selection uses a prematch over the application record. The child decoder extracts the source IP, HTTP method, request path, status code, bytes sent and user-agent value.
 
-The rule set distinguishes benign traffic, known scanner user agents, sensitive-path requests, an individual 404 response and repeated 404 responses. The scanner rule (100301, level 7) has been verified with a decoded `sqlmap/1.8` user-agent record; the initial mismatch was traced to a misspelled `splmap` token in the rule expression, which was corrected to `sqlmap`. The remaining Edgeproxy child rules and frequency behavior still require their own captured tests. The frequency test must use one logtest session. Per-source correlation is a specific validation point because headerless records may behave differently from syslog records in some environments; any deviation must be documented as an observed result, not generalized into an unverified product defect. See [Exercise 2 — Edgeproxy web access detection](exercise-2-edgeproxy-web-access.md) for the observed test and evidence.
+The scanner rule `100301` (level 7) was verified with a `sqlmap/1.8` user-agent record. The initial mismatch was traced to a misspelled `splmap` token in the rule expression; the expression was corrected to `sqlmap`, after which the supplied record matched rule `100301`. The Exercise 2 report documents this observed result. The repository evidence for this exercise currently demonstrates the scanner-rule match.
 
-### JSON audit events
+### JSON audit events — Vaultsync
 
-The `vaultsync` records carry JSON after a syslog header. The decoder chain begins JSON parsing at the opening brace after the parent decoder. Nested actor attributes are exposed as dotted fields, including `actor.name` and `actor.type`, alongside `event`, `outcome`, `resource` and `source_ip`.
+The `vaultsync` records carry JSON after a syslog header. The decoder chain begins JSON parsing after the parent decoder match. Nested actor attributes are exposed as dotted fields, including `actor.name` and `actor.type`, alongside `event`, `outcome`, `resource` and `source_ip`.
 
-The Exercise 3 test set validates four distinct outcomes: a human successfully reading a production secret, a denied secret read, a successful audit-disable/policy-change event, and a benign secret-list event. The first three are expected to generate alerts at their configured severity levels; the benign baseline is expected to remain at Level 0 without an alert. The observed rule IDs and results are recorded in [Exercise 3 — Vaultsync JSON audit detection](exercise-3-vaultsync-json-audit.md).
+The Exercise 3 report records four observed outcomes: successful production-secret access (rule `100401`, level 8), denied secret access (rule `100402`, level 10), audit-policy modification (rule `100403`, level 12), and benign secret listing (rule `100400`, level 0, without an alert).
 
-## Validation discipline
+## Validation evidence
 
-- Check the exact decoded field names and values in Phase 2.
-- Check the final rule ID, level and description in Phase 3.
-- Include benign events and single-event negative cases.
-- For frequency rules, preserve the event sequence in one session and verify the exact threshold boundary.
-- Run `sudo /var/ossec/bin/wazuh-analysisd -t` before applying configuration changes.
-- Preserve the raw observed output when a test differs from the expected result.
-- Do not claim live ingestion or dashboard alerting from `wazuh-logtest` evidence alone.
+The project reports decoder extraction, rule evaluation and configuration validation as distinct results. Exercise evidence includes the supplied event, the decoded fields shown in Phase 2, and the matched rule ID, level and description shown in Phase 3 where captured.
 
-## Evidence standard
+Frequency-based behavior is documented from event sequences processed within a single `wazuh-logtest` session. The Gatekeeper report records the fifth failed-authentication event reaching rule `100204` at level 10. The Edgeproxy rule `100304` is described in the configuration inventory, but its repeated-404 correlation behavior is not represented as a demonstrated result in the current exercise report.
 
-Screenshots should show the terminal command or logtest prompt, the relevant input record, and the corresponding Phase 1–3 output. Capture only meaningful practical results: successful decoding, intended rule match, negative/benign behavior, frequency threshold behavior, configuration validation and service state where relevant. Avoid routine navigation and duplicate status captures.
+## Evidence scope
+
+Screenshots in the exercise reports are original captures stored under `images/`. They document the practical output represented by each caption. A successful `wazuh-logtest` match demonstrates parsing and rule evaluation for the supplied test record; it does not demonstrate live ingestion, endpoint-agent enrollment, dashboard visualization, external alert delivery or production readiness.
