@@ -56,5 +56,5 @@ The latest supplied `free -h` output showed approximately 3.7 GiB total memory, 
 - The environment is an isolated learning VM, not a production manager.
 - No Wazuh Indexer or Dashboard is part of this deployment.
 - No live endpoint-agent ingestion has been demonstrated by the environment captures.
-- Decoder and rule behavior must be established through actual `wazuh-logtest` output.
-- Configuration validation must precede manager restarts after decoder or rule changes.
+- Decoder and rule behavior documented in this project is based on actual `wazuh-logtest` output.
+- The recorded configuration-validation workflow uses `wazuh-analysisd -t` before applying decoder or rule changes and restarting the manager.
